@@ -1,16 +1,20 @@
 package ie.atu.oop.week1;
-
+import java.util.ArrayList;
 
 public class Main
 {
     public static void main(String[] args)
     {
-        Book book = new Book("Java Programming", 45.00, "John Smith");
-        Product product = new Book("Java Programming",45.00,"John Smith");
+        ArrayList<Product> products = new ArrayList<>();
 
-        System.out.println(book.toString());
-        System.out.println(product.toString());
-        System.out.println(book.getAuthor());
-        /*System.out.println(product.getAuthor());*/
+        products.add(new Book("Java Programming",45.00,"John Smith"));
+        products.add(new Software("Video Editor",80.00,"Annual"));
+        products.add(new Product("Notebook",10.00));
+
+        for(Product product : products)
+        {
+            System.out.println(product);
+            System.out.printf("Final price: %.2f%n", product.calculatePrice());
+        }
     }
 }

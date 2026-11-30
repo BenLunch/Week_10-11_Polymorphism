@@ -14,6 +14,12 @@ public class Software extends Product
     }
 
     @Override
+    public double calculatePrice()
+    {
+        return getPrice() * 0.80;
+    }
+
+    @Override
     public String toString() {
         return super.toString() + " | Licence: " + licenceType;
     }
