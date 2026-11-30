@@ -18,6 +18,6 @@ public class Product {
     }
     @Override
     public String toString() {
-        return + "| Base Price: " = price;
+        return name + " | Base price: " + price;
     }
 }
