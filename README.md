@@ -21,3 +21,12 @@ not know that it is a Book it only knows it is a product of some sort it causes 
 3. With product.calculatePrice the JVM decides on what overridden method to call depending on what object
 the variable is pointing to. Book, Software and Electronics all override calculatePrice in their class to 
 factor in their specific discounts.
+4. When we use override it helps to catch typos in the method name for the parent class that we inherit in 
+our child class, it throws us a compile error. If we don't use override then the code would compile fine but
+instead of our overridden method for calculate price instead it will just print the calculatePrice method 
+from the parent class, and we get no compile error.
+5. The productService class only calls methods that already exist in product. Since Electronics extends 
+the product class and overrides any methods that need specific changes for Electronics such as adding
+discount in calculatePrice and the printing of the warranty months in the toString.
+
+Image for the main class output: ![img.png](img.png).
