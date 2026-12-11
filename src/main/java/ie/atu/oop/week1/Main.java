@@ -1,17 +1,18 @@
 package ie.atu.oop.week1;
+import java.util.ArrayList;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+public class Main
+{
+    public static void main(String[] args)
+    {
+        ProductService service = new ProductService();
+        service.addProduct(new Book("Java Programming",45.00,"John Smith"));
+        service.addProduct(new Software("Video Editor",80.00,"Annual"));
+        service.addProduct(new Product("Notebook",10.00));
+        service.addProduct(new Electronics("Headphones",100.00,24));
+        service.addProduct(new Electronics("TV",110.00,24));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        service.displayProducts();
+        System.out.printf("Total: %.2f%n", service.calculateTotal());
     }
 }
